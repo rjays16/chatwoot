@@ -87,7 +87,13 @@ const handleFormUpdate = updatedData => {
   Object.assign(contactData.value, updatedData);
 };
 
-const handleUpdateContact = () => {
+// const handleUpdateContact = () => {
+//   emit('updateContact', contactData.value);
+// };
+
+const handleUpdateContact = async () => {
+  const isValid = await contactsFormRef.value?.validateForm();
+  if (!isValid) return;
   emit('updateContact', contactData.value);
 };
 

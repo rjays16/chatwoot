@@ -238,12 +238,26 @@ watch(
 );
 
 // Expose state to parent component for avatar upload
+// defineExpose({
+//   state,
+//   resetValidation,
+//   isFormInvalid,
+//   resetForm,
+// });
+
+const validateForm = async () => {
+  await v$.value.$touch();
+  return !v$.value.$invalid;
+};
+
 defineExpose({
   state,
   resetValidation,
   isFormInvalid,
   resetForm,
+  validateForm,
 });
+
 </script>
 
 <template>
